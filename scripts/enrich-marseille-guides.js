@@ -12,6 +12,7 @@ const replace=(html,heading,body)=>{
  return html.replace(re,(_,a,b)=>a+esc(body)+b);
 };
 const suitLens={
+ "Major Arcana":"archetypal themes, choices and wider transitions",
  Cups:"emotional exchange, care and belonging",
  Pentacles:"material conditions, effort and sustainable resources",
  Swords:"thought, communication, conflict and discernment",
