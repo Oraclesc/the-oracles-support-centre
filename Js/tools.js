@@ -2,16 +2,26 @@
 /* Shared tarot engine — lookup, drawing and lightweight card actions.
    Page-specific behaviour lives in phase12.js and phase3.js. */
 
-/* Keep the publisher tag consistent. Some older pages used the legacy
-   /pagead/js?client form; remove that form before ensuring the current
-   adsbygoogle.js loader is present. */
-document.querySelectorAll('script[src*="/pagead/js?client="]').forEach(script=>script.remove());
-if(!document.querySelector('script[src*="/pagead/js/adsbygoogle.js?client="]')){
-  const ads=document.createElement("script");
-  ads.async=true;
-  ads.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2517381819553976";
-  ads.crossOrigin="anonymous";
-  document.head.appendChild(ads);
+/* Keep the publisher tag consistent. Personal utility pages must never
+   request Google-served ads. Editorial pages receive the publisher loader
+   from the build-time site audit, so this is only a guarded fallback. */
+const adExcludedPaths = new Set([
+  "/daily-quest.html", "/tarot-lab.html", "/my-tarot-journey.html",
+  "/tarot-journal.html", "/favourites.html", "/card-search.html",
+  "/ask-the-tarot.html"
+]);
+const currentPath = window.location.pathname.replace(/\\/+$/, "") || "/";
+if (adExcludedPaths.has(currentPath)) {
+  document.querySelectorAll('script[src*="pagead2.googlesyndication.com/pagead/js"]').forEach(script => script.remove());
+} else {
+  document.querySelectorAll('script[src*="/pagead/js?client="]').forEach(script => script.remove());
+  if (!document.querySelector('script[src*="/pagead/js/adsbygoogle.js?client="]')) {
+    const ads = document.createElement("script");
+    ads.async = true;
+    ads.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2517381819553976";
+    ads.crossOrigin = "anonymous";
+    document.head.appendChild(ads);
+  }
 }
 
 /* Add the complete legal navigation to older shared-tool footers. */
