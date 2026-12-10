@@ -116,11 +116,11 @@ jobs:
           fetch_check "https://oraclesupportcentre.com/privacy.html" "/tmp/privacy.html" "web beacons"
           fetch_check "https://oraclesupportcentre.com/cookies.html" "/tmp/cookies.html" "IP address"
           fetch_check "https://oraclesupportcentre.com/Js/tools.js" "/tmp/tools.js" "adExcludedPaths"
+          fetch_check "https://oraclesupportcentre.com/" "/tmp/home.html" "Your Daily Tarot Quest Awaits"
           if ! grep -Fq "function loadAdsWhenClear()" "/tmp/home.html" || ! grep -Fq "loadAdsWhenClear();" "/tmp/home.html"; then
             echo "FAIL homepage must defer AdSense until welcome and Daily Quest overlays are dismissed."
             exit 1
           fi
-          fetch_check "https://oraclesupportcentre.com/" "/tmp/home.html" "Your Daily Tarot Quest Awaits"
           fetch_check "https://oraclesupportcentre.com/queen-of-cups.html" "/tmp/queen.html" "Queen of Cups brings empathy, intuition and care into focus"
           fetch_check "https://oraclesupportcentre.com/daily-quest.html" "/tmp/quest.html" "Daily Tarot Quest"
           fetch_check "https://oraclesupportcentre.com/marseille-queen-of-cups.html" "/tmp/marseille.html" "In Marseille readings, its court role"
