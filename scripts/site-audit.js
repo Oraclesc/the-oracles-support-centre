@@ -2,7 +2,7 @@
 const fs = require("fs");
 const path = require("path");
 const root = path.join(__dirname, "..");
-const htmlFiles = fs.readdirSync(root).filter(name => name.endsWith(".html") && name !== "welcome.html" && !/^google[0-9a-f]+\\.html$/i.test(name));
+const htmlFiles = fs.readdirSync(root).filter(name => name.endsWith(".html") && name !== "welcome.html" && name !== "google07088786e0fbb5e0.html");
 const navItems = [
   ["index.html", "Home"], ["reading.html", "Free Reading"], ["cards.html", "Tarot Cards"],
   ["guides.html", "Guides"], ["tools.html", "Tools"], ["horoscope.html", "Horoscopes"],
