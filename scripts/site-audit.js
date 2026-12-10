@@ -12,7 +12,11 @@ const navItems = [
 const legalFooter = '<div class="footer-links footer-small"><a href="privacy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a><a href="terms.html">Terms</a><a href="cookies.html">Cookie Policy</a><a href="cookies.html#managing-cookies" id="privacy-settings-link">Privacy &amp; cookie settings</a></div>';
 const analyticsTag = '<script async src="https://www.googletagmanager.com/gtag/js?id=G-6YM3CKSZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-6YM3CKSZLR");</script>';
 const adsTag = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2517381819553976" crossorigin="anonymous"></script>';
-let normalised = 0, footerNormalised = 0, adsTagged = 0, analyticsTagged = 0, pagesWithoutFooter = 0;
+const adExcludedPages = new Set([
+  "daily-quest.html", "tarot-lab.html", "my-tarot-journey.html",
+  "tarot-journal.html", "favourites.html", "card-search.html", "ask-the-tarot.html"
+]);
+let normalised = 0, footerNormalised = 0, adsTagged = 0, adsExcluded = 0, analyticsTagged = 0, pagesWithoutFooter = 0;
 for (const file of htmlFiles) {
   const full = path.join(root, file);
   let html = fs.readFileSync(full, "utf8");
@@ -44,7 +48,12 @@ for (const file of htmlFiles) {
     html = html.replace("</head>", analyticsTag + "</head>");
     analyticsTagged++;
   }
-  if (!html.includes("pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2517381819553976")) {
+  const adsScriptPattern = /<script\\b(?=[^>]*src=["'][^"']*pagead2\\.googlesyndication\\.com\\/pagead\\/js\\/adsbygoogle\\.js[^"']*["'])[^>]*>\\s*<\\/script>/gi;
+  if (adExcludedPages.has(file)) {
+    const beforeAdsRemoval = html;
+    html = html.replace(adsScriptPattern, "");
+    if (html !== beforeAdsRemoval) adsExcluded++;
+  } else if (!html.includes("pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2517381819553976")) {
     if (!html.includes("</head>")) throw new Error("Missing head element in " + file);
     html = html.replace("</head>", adsTag + "</head>");
     adsTagged++;
@@ -126,5 +135,5 @@ if (errors.length) {
 }
 console.log("Site audit passed: " + htmlFiles.length + " HTML pages; " + sitemapPaths.length + " sitemap URLs; " +
   normalised + " navigation bars standardised; " + footerNormalised + " legal footers standardised; " +
-  analyticsTagged + " analytics tags and " + adsTagged + " AdSense tags added; " +
+  analyticsTagged + " analytics tags added; " + adsTagged + " AdSense tags added; " + adsExcluded + " tool pages excluded from AdSense; " +
   pagesWithoutFooter + " pages without a footer; internal links, local assets and sitemap resolved.");
