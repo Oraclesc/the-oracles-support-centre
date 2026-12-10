@@ -115,6 +115,7 @@ jobs:
           fetch_check "https://oraclesupportcentre.com/google07088786e0fbb5e0.html" "/tmp/google-verification.html" "google-site-verification: google07088786e0fbb5e0.html"
           fetch_check "https://oraclesupportcentre.com/privacy.html" "/tmp/privacy.html" "web beacons"
           fetch_check "https://oraclesupportcentre.com/cookies.html" "/tmp/cookies.html" "IP address"
+          fetch_check "https://oraclesupportcentre.com/Js/tools.js" "/tmp/tools.js" "adExcludedPaths"
           fetch_check "https://oraclesupportcentre.com/" "/tmp/home.html" "Your Daily Tarot Quest Awaits"
           fetch_check "https://oraclesupportcentre.com/queen-of-cups.html" "/tmp/queen.html" "Queen of Cups brings empathy, intuition and care into focus"
           fetch_check "https://oraclesupportcentre.com/daily-quest.html" "/tmp/quest.html" "Daily Tarot Quest"
