@@ -48,7 +48,7 @@ for (const file of htmlFiles) {
     html = html.replace("</head>", analyticsTag + "</head>");
     analyticsTagged++;
   }
-  const adsScriptPattern = /<script\\b(?=[^>]*src=["'][^"']*pagead2\\.googlesyndication\\.com\\/pagead\\/js\\/adsbygoogle\\.js[^"']*["'])[^>]*>\\s*<\\/script>/gi;
+  const adsScriptPattern = /<script\b(?=[^>]*src=["'][^"']*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"']*["'])[^>]*>\s*<\/script>/gi;
   if (adExcludedPages.has(file)) {
     const beforeAdsRemoval = html;
     html = html.replace(adsScriptPattern, "");
@@ -110,6 +110,20 @@ for (const file of htmlFiles) {
   for (const match of html.matchAll(/<(a|area)\b[^>]*href=["']([^"']+)["']/gi)) checkTarget(file, match[2], "link");
   for (const match of html.matchAll(/<(script|img|source|iframe|video|audio)\b[^>]*src=["']([^"']+)["']/gi)) checkTarget(file, match[2], "asset");
   for (const match of html.matchAll(/<link\b[^>]*href=["']([^"']+)["']/gi)) checkTarget(file, match[1], "asset");
+}
+const adsTxt = fs.readFileSync(path.join(root, "ads.txt"), "utf8");
+if (!adsTxt.split(/\r?\n/).some(line => line.trim() === "google.com, pub-2517381819553976, DIRECT, f08c47fec0942fa0"))
+  errors.push("ads.txt is missing the expected Google authorised-seller record.");
+const privacyPolicy = fs.readFileSync(path.join(root, "privacy.html"), "utf8");
+const cookiePolicy = fs.readFileSync(path.join(root, "cookies.html"), "utf8");
+for (const [file, html] of [["privacy.html", privacyPolicy], ["cookies.html", cookiePolicy]]) {
+  if (/<p>\s*<p>/i.test(html)) errors.push(file + " contains nested paragraph markup.");
+  if (!/third-party vendors[\s\S]{0,500}(place and read cookies|cookies)[\s\S]{0,500}web beacons[\s\S]{0,500}IP address/i.test(html))
+    errors.push(file + " is missing an explicit third-party advertising cookies, web beacons and IP-address disclosure.");
+}
+for (const file of adExcludedPages) {
+  if (fs.existsSync(path.join(root, file)) && /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i.test(fs.readFileSync(path.join(root, file), "utf8")))
+    errors.push(file + " must not load Google-served ads on this personal utility screen.");
 }
 const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
 const sitemapPaths = [...sitemap.matchAll(/<loc>https?:\/\/oraclesupportcentre\.com\/([^<]*)<\/loc>/g)].map(m => decodeURIComponent(m[1]));
