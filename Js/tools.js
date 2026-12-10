@@ -10,7 +10,7 @@ const adExcludedPaths = new Set([
   "/tarot-journal.html", "/favourites.html", "/card-search.html",
   "/ask-the-tarot.html"
 ]);
-const currentPath = window.location.pathname.replace(/\\/+$/, "") || "/";
+const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
 if (adExcludedPaths.has(currentPath)) {
   document.querySelectorAll('script[src*="pagead2.googlesyndication.com/pagead/js"]').forEach(script => script.remove());
 } else {
