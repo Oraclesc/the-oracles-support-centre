@@ -31,6 +31,8 @@ jobs:
 
       - name: Enrich card guides with original card-specific content
         run: node scripts/enrich-card-guides.js
+      - name: Enrich Marseille guides with tradition-aware card-specific content
+        run: node scripts/enrich-marseille-guides.js
       - name: Audit all 156 card guides and validate JavaScript syntax
         run: |
           for file in Js/*.js data/*.js scripts/*.js; do node --check "$file"; done
