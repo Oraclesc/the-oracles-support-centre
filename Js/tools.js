@@ -6,7 +6,7 @@
    request Google-served ads. Editorial pages receive the publisher loader
    from the build-time site audit, so this is only a guarded fallback. */
 const adExcludedPaths = new Set([
-  "/daily-quest.html", "/tarot-lab.html", "/my-tarot-journey.html",
+  "/daily-quest.html", "/tarot-lab.html", "/my-tarot-journey.html", "/cards.html",
   "/tarot-journal.html", "/favourites.html", "/card-search.html",
   "/ask-the-tarot.html"
 ]);
