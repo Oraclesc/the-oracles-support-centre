@@ -13,7 +13,7 @@ const legalFooter = '<div class="footer-links footer-small"><a href="privacy.htm
 const analyticsTag = '<script async src="https://www.googletagmanager.com/gtag/js?id=G-6YM3CKSZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-6YM3CKSZLR");</script>';
 const adsTag = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2517381819553976" crossorigin="anonymous"></script>';
 const adExcludedPages = new Set([
-  "daily-quest.html", "tarot-lab.html", "my-tarot-journey.html",
+  "daily-quest.html", "tarot-lab.html", "my-tarot-journey.html", "cards.html",
   "tarot-journal.html", "favourites.html", "card-search.html", "ask-the-tarot.html"
 ]);
 let normalised = 0, footerNormalised = 0, adsTagged = 0, adsExcluded = 0, analyticsTagged = 0, pagesWithoutFooter = 0;
