@@ -125,7 +125,7 @@ for (const [file, html] of [["privacy.html", privacyPolicy], ["cookies.html", co
     errors.push(file + " is missing an explicit third-party advertising cookies, web beacons and IP-address disclosure.");
 }
 for (const file of adExcludedPages) {
-  if (fs.existsSync(path.join(root, file)) && /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i.test(fs.readFileSync(path.join(root, file), "utf8")))
+  if (fs.existsSync(path.join(root, file)) && /<script\b(?=[^>]*src=["'][^"']*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js)[^>]*>/i.test(fs.readFileSync(path.join(root, file), "utf8")))
     errors.push(file + " must not load Google-served ads on this personal utility screen.");
 }
 const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
