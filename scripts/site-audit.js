@@ -52,7 +52,7 @@ for (const file of htmlFiles) {
   if (adExcludedPages.has(file)) {
     const beforeAdsRemoval = html;
     html = html.replace(adsScriptPattern, "");
-    if (html !== beforeAdsRemoval) adsExcluded++;
+    adsExcluded++;
   } else if (!html.includes("pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2517381819553976")) {
     if (!html.includes("</head>")) throw new Error("Missing head element in " + file);
     html = html.replace("</head>", adsTag + "</head>");
