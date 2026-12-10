@@ -251,6 +251,16 @@ body.welcome-open{overflow:hidden}
   var welcomeStorageKey="oracleWelcomeSeen";
   var previousFocus=null;
   var popupOpen=false;
+  function loadAdsWhenClear(){
+    if(screen&&!screen.classList.contains("is-hidden"))return;
+    if(popup&&!popup.hidden)return;
+    if(document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]'))return;
+    var ads=document.createElement("script");
+    ads.async=true;
+    ads.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2517381819553976";
+    ads.crossOrigin="anonymous";
+    document.head.appendChild(ads);
+  }
   function todayKey(){
     var d=new Date();
     return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -278,7 +288,7 @@ body.welcome-open{overflow:hidden}
     if(main)main.focus({preventScroll:true});
   }
   function showDailyQuest(){
-    if(!popup||safeGet(storageKey)===todayKey())return;
+    if(!popup||safeGet(storageKey)===todayKey()){loadAdsWhenClear();return;}
     previousFocus=document.activeElement;
     popup.hidden=false;
     popupOpen=true;
@@ -298,6 +308,7 @@ body.welcome-open{overflow:hidden}
       popup.hidden=true;
       if(previousFocus&&typeof previousFocus.focus==="function"&&!screen?.classList.contains("is-hidden"))previousFocus.focus();
       else if(main)main.focus({preventScroll:true});
+      loadAdsWhenClear();
     },260);
   }
   if(close)close.addEventListener("click",dismissPopup);
