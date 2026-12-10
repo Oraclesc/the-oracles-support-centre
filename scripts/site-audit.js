@@ -111,6 +111,9 @@ for (const file of htmlFiles) {
   for (const match of html.matchAll(/<(script|img|source|iframe|video|audio)\b[^>]*src=["']([^"']+)["']/gi)) checkTarget(file, match[2], "asset");
   for (const match of html.matchAll(/<link\b[^>]*href=["']([^"']+)["']/gi)) checkTarget(file, match[1], "asset");
 }
+const sharedToolsScript = fs.readFileSync(path.join(root, "Js/tools.js"), "utf8");
+if (!sharedToolsScript.includes("const adExcludedPaths = new Set") || !sharedToolsScript.includes("if (adExcludedPaths.has(currentPath))"))
+  errors.push("Shared tools script must explicitly prevent the AdSense loader on excluded utility pages.");
 const adsTxt = fs.readFileSync(path.join(root, "ads.txt"), "utf8");
 if (!adsTxt.split(/\r?\n/).some(line => line.trim() === "google.com, pub-2517381819553976, DIRECT, f08c47fec0942fa0"))
   errors.push("ads.txt is missing the expected Google authorised-seller record.");
