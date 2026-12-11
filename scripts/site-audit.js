@@ -6,11 +6,11 @@ const htmlFiles = fs.readdirSync(root).filter(name => name.endsWith(".html") && 
 const navItems = [
   ["index.html", "Home"], ["reading.html", "Free Reading"], ["cards.html", "Tarot Cards"],
   ["guides.html", "Guides"], ["tools.html", "Tools"], ["horoscope.html", "Horoscopes"],
-  ["tarot-portal.html", "Tarot Portal"], ["tarot-lab.html", "Tarot Lab"], ["tarot-workshop.html", "Tarot Workshop"],
+  ["tarot-portal.html", "Tarot Portal"], ["tarot-lab.html", "Tarot Lab"], ["tarot-workshop.html", "Tarot Workshop"], ["tarot-discovery.html", "Discovery Studio"],
   ["shop.html", "Tarot Shop"], ["about.html", "About"], ["contact.html", "Contact"]
 ];
 const localStorageNoticePages = new Set([
-  "index.html", "tarot-lab.html", "tarot-workshop.html", "tarot-journal.html",
+  "index.html", "tarot-lab.html", "tarot-workshop.html", "tarot-discovery.html", "tarot-journal.html",
   "my-tarot-journey.html", "learn-tarot.html", "ask-the-tarot.html",
   "tarot-reading-studio.html", "favourites.html"
 ]);
