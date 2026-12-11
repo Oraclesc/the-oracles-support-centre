@@ -9,6 +9,13 @@ const navItems = [
   ["tarot-portal.html", "Tarot Portal"], ["tarot-lab.html", "Tarot Lab"], ["tarot-workshop.html", "Tarot Workshop"],
   ["shop.html", "Tarot Shop"], ["about.html", "About"], ["contact.html", "Contact"]
 ];
+const localStorageNoticePages = new Set([
+  "index.html", "tarot-lab.html", "tarot-workshop.html", "tarot-journal.html",
+  "my-tarot-journey.html", "learn-tarot.html", "ask-the-tarot.html",
+  "tarot-reading-studio.html", "favourites.html"
+]);
+const localStorageNotice = '<aside class="local-storage-notice" role="note" aria-label="Local storage notice"><strong> Your progress is saved only in this browser.</strong> Saved readings, journal entries and learning progress stay on this device and do not sync between devices or browsers. Clearing browser data or using private browsing may remove them. Use any available export or backup option to keep a copy.</aside>';
+const localStorageNoticeStyle = '<style>.local-storage-notice{max-width:1180px;margin:14px auto;padding:12px 16px;border:1px solid rgba(240,215,125,.42);border-left:4px solid #d9b85f;border-radius:10px;background:rgba(217,184,95,.09);color:inherit;font-size:.94rem;line-height:1.6}.local-storage-notice strong{color:#f0d77d}@media(max-width:720px){.local-storage-notice{margin:12px 14px;padding:11px 13px}}</style>';
 const legalFooter = '<div class="footer-links footer-small"><a href="privacy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a><a href="terms.html">Terms</a><a href="cookies.html">Cookie Policy</a><a href="cookies.html#managing-cookies" id="privacy-settings-link">Privacy &amp; cookie settings</a></div>';
 const analyticsTag = '<script async src="https://www.googletagmanager.com/gtag/js?id=G-6YM3CKSZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-6YM3CKSZLR");</script>';
 const adsTag = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2517381819553976" crossorigin="anonymous"></script>';
@@ -32,6 +39,13 @@ for (const file of htmlFiles) {
     normalised++;
   }
   const mainMatch = html.match(/<main\b[^>]*>/i);
+  if (localStorageNoticePages.has(file)) {
+    if (!html.includes('class="local-storage-notice"')) {
+      html = html.replace("</head>", localStorageNoticeStyle + "</head>");
+      if (html.includes("</header>")) html = html.replace("</header>", "</header>" + localStorageNotice);
+      else throw new Error("Cannot place local-storage notice: missing header in " + file);
+    }
+  }
   if (mainMatch) {
     let mainId = (mainMatch[0].match(/\bid=["']([^"']+)["']/i) || [])[1];
     if (!mainId) {
