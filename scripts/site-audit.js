@@ -6,7 +6,7 @@ const htmlFiles = fs.readdirSync(root).filter(name => name.endsWith(".html") && 
 const navItems = [
   ["index.html", "Home"], ["reading.html", "Free Reading"], ["cards.html", "Tarot Cards"],
   ["guides.html", "Guides"], ["tools.html", "Tools"], ["horoscope.html", "Horoscopes"],
-  ["tarot-portal.html", "Tarot Portal"], ["tarot-lab.html", "Tarot Lab"],
+  ["tarot-portal.html", "Tarot Portal"], ["tarot-lab.html", "Tarot Lab"], ["tarot-workshop.html", "Tarot Workshop"],
   ["shop.html", "Tarot Shop"], ["about.html", "About"], ["contact.html", "Contact"]
 ];
 const legalFooter = '<div class="footer-links footer-small"><a href="privacy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a><a href="terms.html">Terms</a><a href="cookies.html">Cookie Policy</a><a href="cookies.html#managing-cookies" id="privacy-settings-link">Privacy &amp; cookie settings</a></div>';
