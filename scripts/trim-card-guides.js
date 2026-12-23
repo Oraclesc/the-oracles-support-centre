@@ -1,4 +1,5 @@
-// Remove templated filler from the 78 Rider–Waite card guides.
+// Remove only the repeated templated filler from the 78 Rider–Waite card guides.
+// Card-specific sections are authored by enrich-card-guides.js and must be preserved.
 // This step intentionally leaves Marseille guides, redirects, robots directives and sitemap entries untouched.
 const fs = require("fs");
 const path = require("path");
@@ -13,13 +14,12 @@ for (const file of files) {
   const full = path.join(root, file);
   if (!fs.existsSync(full)) throw new Error("Missing card guide: " + file);
   let html = fs.readFileSync(full, "utf8");
-  html = html.replace(/<article class="tool-card"><h2>([^<]+)<[/]h2>[\s\S]*?<[/]article>/g,
-    (block, heading) => /^(Upright|Reversed) Meaning$/.test(heading) ? block : "");
-  html = html.replace(/<section\b[^>]*>(?:(?!<[/]section>)[\s\S])*?<[/]section>/g, block =>
-    /<h2>(Worked example|Reflection Questions)/.test(block) ? "" : block);
+
+  // Remove only the two known generic filler sentences. Do not delete article or section blocks:
+  // the content-quality audit requires the Love, Career and Personal Growth sections.
   html = html.replace(/ At its centre is [^<.]* through \w+ themes\./, "");
   html = html.replace(/ Rather than treating the card as a fixed prediction,[^<]*/, "");
-  html = html.replace(/<p><strong>Reading check:<[/]strong>[\s\S]*?<[/]p>/, "");
+
   fs.writeFileSync(full, html);
 }
-console.log("Trimmed templated filler from " + files.length + " Rider–Waite card guides. Sitemap, Marseille guides and existing page URLs were not changed.");
+console.log("Removed limited templated filler from " + files.length + " Rider–Waite card guides; card-specific sections were preserved.");
